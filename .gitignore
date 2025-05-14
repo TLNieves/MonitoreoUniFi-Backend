@@ -1,0 +1,12 @@
+/.venv/
+.env
+# Archivos y carpetas de PyCharm
+.idea/
+*.iml
+.dockerignore
+# Configuración de editor de texto
+*.vscode/
+
+#Cosas de python
+__pycache__/
+*.pyc
