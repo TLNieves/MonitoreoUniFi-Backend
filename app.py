@@ -11,7 +11,8 @@ app.config.from_object(Config)
 db.init_app(app)
 CORS(app, resources={r"/*": {"origins": "*"}})
 
-
+with app.app_context():
+    db.create_all()  # Crea las tablas si no existen
 #Rutas
 app.register_blueprint(device_bp, url_prefix='/api/device')
 
@@ -20,6 +21,4 @@ def index():
     return "API Logística: Base de datos conectada."
 
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()  # Crea las tablas si no existen
     app.run(host='0.0.0.0', port=5000)
