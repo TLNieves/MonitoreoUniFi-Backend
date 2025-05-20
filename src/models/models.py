@@ -19,6 +19,7 @@ class Device(db.Model):
     timestamp = db.Column(db.DateTime)
     radius = db.Column(db.Integer)
     mac_ap = db.Column(db.String(17), db.ForeignKey('access_point.mac_address'))
+    ip_adress = db.Column(db.String(17), unique=True, nullable=False)
 
 class Item(db.Model):
     __tablename__ = 'items'

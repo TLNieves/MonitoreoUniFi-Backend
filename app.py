@@ -1,11 +1,15 @@
 # app.py
 from flask import Flask
 from flask_cors import CORS
+from dotenv import load_dotenv  # <-- NUEVO
+
+load_dotenv()
 
 from src.models import db
 from src.config import Config
 from src.routes import item_bp, order_bp, ap_bp
 from src.routes.device_routes import device_bp
+
 
 app = Flask(__name__)
 app.config.from_object(Config)
