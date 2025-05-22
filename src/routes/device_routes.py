@@ -1,11 +1,16 @@
 from flask import Blueprint, jsonify, request
 from src.services import DeviceService
 
-device_bp  = Blueprint('area', __name__)
+device_bp  = Blueprint('device', __name__)
 
 @device_bp.route('/', methods=['GET'])
 def get_devices():
     return jsonify(DeviceService.get_all_devices())
+
+
+@device_bp.route('/latest', methods=['GET'])
+def get_latest_devices():
+    return jsonify(DeviceService.get_latest_devices())
 
 
 @device_bp.route('/<int:device_id>', methods=['GET'])

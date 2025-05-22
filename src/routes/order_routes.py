@@ -32,3 +32,27 @@ def update_order(order_id):
 def delete_order(order_id):
     deleted = OrderService.delete_order(order_id)
     return ('', 204) if deleted else (jsonify({'error': 'Order not found'}), 404)
+
+@order_bp.route('/<int:order_id>/items', methods=['GET'])
+def get_order_items(order_id):
+    items = OrderService.get_order_items(order_id)
+    return jsonify(items) if items else (jsonify({'error': 'Order not found'}), 404)
+
+@order_bp.route('/<int:order_id>/devices', methods=['GET'])
+def get_order_devices(order_id):
+    devices = OrderService.get_order_devices(order_id)
+    return jsonify(devices) if devices is not None else (jsonify({'error': 'Order or device not found'}), 404)
+
+@order_bp.route('/<int:order_id>/items', methods=['POST'])
+def add_items_to_order(order_id):
+    data = request.json
+    if not data or 'item_ids' not in data:
+        return jsonify({'error': 'item_ids array is required'}), 400
+    
+    if not isinstance(data['item_ids'], list):
+        return jsonify({'error': 'item_ids must be an array'}), 400
+
+    result = OrderService.add_items_to_order(order_id, data['item_ids'])
+    if result:
+        return jsonify(result), 201
+    return jsonify({'error': 'Order not found or items could not be added'}), 404
