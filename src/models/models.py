@@ -12,14 +12,14 @@ class AccessPoint(db.Model):
 class Device(db.Model):
     __tablename__ = 'device'
     id = db.Column(db.Integer, primary_key=True)
-    mac_address = db.Column(db.String(17), unique=True, nullable=False)
+    mac_address = db.Column(db.String(17), nullable=False)
     battery = db.Column(db.Integer)
     user_id = db.Column(db.Integer)
     rssi = db.Column(db.Float)
     timestamp = db.Column(db.DateTime)
     radius = db.Column(db.Integer)
     mac_ap = db.Column(db.String(17), db.ForeignKey('access_point.mac_address'))
-    ip_adress = db.Column(db.String(17), unique=True, nullable=False)
+    ip_address = db.Column(db.String(17), nullable=False)
 
 class Item(db.Model):
     __tablename__ = 'items'
