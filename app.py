@@ -14,7 +14,11 @@ from src.routes.device_routes import device_bp
 app = Flask(__name__)
 app.config.from_object(Config)
 db.init_app(app)
-CORS(app, resources={r"/*": {"origins": "*"}})
+CORS(app, resources={r"/*": {
+    "origins": "*",
+    "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    "allow_headers": ["Content-Type", "Authorization"]
+}})
 
 with app.app_context():
     db.create_all()  # Crea las tablas si no existen
