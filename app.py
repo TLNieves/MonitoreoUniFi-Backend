@@ -14,11 +14,6 @@ from src.routes.device_routes import device_bp
 app = Flask(__name__)
 app.config.from_object(Config)
 db.init_app(app)
-app.url_map.strict_slashes = False
-CORS(app,
-     origins=["http://localhost:3000", "http://bucketwebpage-gr7.s3-website.us-east-2.amazonaws.com"],
-     methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-     allow_headers=["Authorization", "Content-Type"])
 
 with app.app_context():
     db.create_all()  # Crea las tablas si no existen
