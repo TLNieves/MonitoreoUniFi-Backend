@@ -37,3 +37,9 @@ def update_device(device_id):
 def delete_device(device_id):
     deleted = DeviceService.delete_device(device_id)
     return ('', 204) if deleted else (jsonify({'error': 'Device not found'}), 404)
+
+@device_bp.route('/<mac_address>/last_entries', methods=['GET'])
+def get_last_entries_for_device(mac_address):
+    #Ultimas 3 entradas de un device para obtener la posicion actual del device
+    entries = DeviceService.get_last_device_entries(mac_address)
+    return jsonify(entries) if entries else (jsonify({'error': 'No entries found'}), 404)

@@ -136,3 +136,21 @@ class DeviceService:
             db.session.commit()
             return True
         return False
+
+    @staticmethod
+    def get_last_device_entries(mac_address, limit=3):
+        entries = Device.query.filter_by(mac_address=mac_address).order_by(Device.timestamp.desc()).limit(limit).all()
+        return [
+            {
+                "id": d.id,
+                "mac_address": d.mac_address,
+                "battery": d.battery,
+                "user_id": d.user_id,
+                "rssi": d.rssi,
+                "timestamp": d.timestamp.isoformat() if d.timestamp else None,
+                "radius": d.radius,
+                "mac_ap": d.mac_ap,
+                "ip_address": d.ip_address
+            }
+            for d in entries
+        ]
