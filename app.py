@@ -14,7 +14,7 @@ from src.routes.device_routes import device_bp
 app = Flask(__name__)
 app.config.from_object(Config)
 db.init_app(app)
-CORS(app, resources={r"/*": {"origins": "*"}})
+
 
 with app.app_context():
     db.create_all()  # Crea las tablas si no existen
@@ -24,6 +24,7 @@ app.register_blueprint(item_bp, url_prefix='/api/item')
 app.register_blueprint(order_bp, url_prefix='/api/order')
 app.register_blueprint(ap_bp, url_prefix='/api/ap')
 
+CORS(app, resources={r"/*": {"origins": "*"}})
 @app.route("/")
 def index():
     return "API Logística: Base de datos conectada."
