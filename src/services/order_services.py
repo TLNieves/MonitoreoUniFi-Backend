@@ -1,4 +1,4 @@
-from src.models import Order, db
+from src.models import Order, Device, OrderItem, Item, db
 from datetime import datetime
 
 class OrderService:
@@ -26,6 +26,82 @@ class OrderService:
                 "order_end": o.order_end.isoformat() if o.order_end else None
             }
         return None
+
+    @staticmethod
+    def get_order_items(order_id):
+        # Verificar si la orden existe
+        order = Order.query.get(order_id)
+        if not order:
+            return None
+
+        # Obtener los items asociados a la orden usando la tabla intermedia
+        items = Item.query.join(OrderItem).filter(OrderItem.order_id == order_id).all()
+
+        return [
+            {
+                "id": item.id,
+                "item_name": item.item_name,
+                "item_position_x": item.item_position_x,
+                "item_position_y": item.item_position_y
+            }
+            for item in items
+        ]
+
+    @staticmethod
+    def get_order_devices(order_id):
+        # Obtener la orden
+        order = Order.query.get(order_id)
+        if not order:
+            return None
+
+        # Obtener el device original de la orden para conseguir su mac_address
+        original_device = Device.query.get(order.device_id)
+        if not original_device:
+            return None
+
+        # Buscar todos los devices con la misma mac_address en el intervalo de tiempo
+        devices = Device.query.filter(
+            Device.mac_address == original_device.mac_address,
+            Device.timestamp >= order.order_start,
+            Device.timestamp <= order.order_end
+        ).all()
+
+        return [
+            {
+                "id": d.id,
+                "mac_address": d.mac_address,
+                "battery": d.battery,
+                "user_id": d.user_id,
+                "rssi": d.rssi,
+                "timestamp": d.timestamp.isoformat() if d.timestamp else None,
+                "radius": d.radius,
+                "mac_ap": d.mac_ap,
+                "ip_address": d.ip_address
+            }
+            for d in devices
+        ]
+
+    @staticmethod
+    def add_items_to_order(order_id, item_ids):
+        order = Order.query.get(order_id)
+        if not order:
+            return None
+
+        # Crear las asociaciones order-item
+        for item_id in item_ids:
+            order_item = OrderItem(order_id=order_id, item_id=item_id)
+            db.session.add(order_item)
+        
+        try:
+            db.session.commit()
+            return {
+                "message": "Items added successfully to order",
+                "order_id": order_id,
+                "item_ids": item_ids
+            }
+        except Exception as e:
+            db.session.rollback()
+            return None
 
     @staticmethod
     def create_order(data):

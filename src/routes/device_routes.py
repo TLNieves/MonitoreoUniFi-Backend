@@ -1,11 +1,16 @@
 from flask import Blueprint, jsonify, request
 from src.services import DeviceService
 
-device_bp  = Blueprint('area', __name__)
+device_bp  = Blueprint('device', __name__)
 
 @device_bp.route('/', methods=['GET'])
 def get_devices():
     return jsonify(DeviceService.get_all_devices())
+
+
+@device_bp.route('/latest', methods=['GET'])
+def get_latest_devices():
+    return jsonify(DeviceService.get_latest_devices())
 
 
 @device_bp.route('/<int:device_id>', methods=['GET'])
@@ -32,3 +37,9 @@ def update_device(device_id):
 def delete_device(device_id):
     deleted = DeviceService.delete_device(device_id)
     return ('', 204) if deleted else (jsonify({'error': 'Device not found'}), 404)
+
+@device_bp.route('/<mac_address>/last_entries', methods=['GET'])
+def get_last_entries_for_device(mac_address):
+    #Ultimas 3 entradas de un device para obtener la posicion actual del device
+    entries = DeviceService.get_last_device_entries(mac_address)
+    return jsonify(entries) if entries else (jsonify({'error': 'No entries found'}), 404)
