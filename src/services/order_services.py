@@ -77,7 +77,7 @@ class OrderService:
                 "user_id": d.user_id,
                 "rssi": d.rssi,
                 "timestamp": d.timestamp.isoformat() if d.timestamp else None,
-                "radius": d.radius,
+                "ssid": d.ssid,
                 "mac_ap": d.mac_ap,
                 "ip_address": d.ip_address
             }

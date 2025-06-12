@@ -19,7 +19,7 @@ class DeviceService:
                 "user_id": d.user_id,
                 "rssi": d.rssi,
                 "timestamp": d.timestamp.isoformat() if d.timestamp else None,
-                "radius": d.radius,
+                "ssid": d.ssid,
                 "mac_ap": d.mac_ap
             }
             for d in devices
@@ -50,7 +50,7 @@ class DeviceService:
                 "user_id": d.user_id,
                 "rssi": d.rssi,
                 "timestamp": d.timestamp.isoformat() if d.timestamp else None,
-                "radius": d.radius,
+                "ssid": d.ssid,
                 "mac_ap": d.mac_ap,
                 "ip_address": d.ip_address
             }
@@ -72,7 +72,7 @@ class DeviceService:
             user_id=data.get('user_id'),
             rssi=data.get('rssi'),
             timestamp=timestamp,
-            radius=data.get('radius'),
+            ssid=data.get('ssid'),
             mac_ap=data.get('mac_ap'),
             ip_address=data.get('ip_address')
         )
@@ -85,7 +85,7 @@ class DeviceService:
             "user_id": device.user_id,
             "rssi": device.rssi,
             "timestamp": device.timestamp.isoformat() if device.timestamp else None,
-            "radius": device.radius,
+            "ssid": device.ssid,
             "mac_ap": device.mac_ap,
             "ip_address": device.ip_address
         }
@@ -101,7 +101,7 @@ class DeviceService:
                 "user_id": device.user_id,
                 "rssi": device.rssi,
                 "timestamp": device.timestamp.isoformat() if device.timestamp else None,
-                "radius": device.radius,
+                "ssid": device.ssid,
                 "mac_ap": device.mac_ap,
                 "ip_address": device.ip_address
             }
@@ -124,7 +124,7 @@ class DeviceService:
                     "user_id": device.user_id,
                     "rssi": device.rssi,
                     "timestamp": device.timestamp.isoformat() if device.timestamp else None,
-                    "radius": device.radius,
+                    "ssid": device.ssid,
                     "mac_ap": device.mac_ap,
                     "ip_address": device.ip_address
                 }
@@ -151,7 +151,7 @@ class DeviceService:
                 "user_id": d.user_id,
                 "rssi": d.rssi,
                 "timestamp": d.timestamp.isoformat() if d.timestamp else None,
-                "radius": d.radius,
+                "ssid": d.ssid,
                 "mac_ap": d.mac_ap,
                 "ip_address": d.ip_address
             }
@@ -217,7 +217,7 @@ class DeviceService:
             user_id=data.get('user_id'),
             rssi=data.get('rssi'),
             timestamp=timestamp,
-            radius=data.get('radius'),
+            ssid=data.get('ssid'),
             mac_ap=data.get('mac_ap'),
             ip_address=data.get('ip_address')
         )
