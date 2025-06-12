@@ -1,4 +1,3 @@
-# app.py
 from flask import Flask
 from flask_cors import CORS
 from dotenv import load_dotenv  # <-- NUEVO
@@ -7,7 +6,7 @@ load_dotenv()
 
 from src.models import db
 from src.config import Config
-from src.routes import item_bp, order_bp, ap_bp
+from src.routes import item_bp, order_bp, ap_bp, connection_bp
 from src.routes.device_routes import device_bp
 
 
@@ -23,6 +22,7 @@ app.register_blueprint(device_bp, url_prefix='/api/device')
 app.register_blueprint(item_bp, url_prefix='/api/item')
 app.register_blueprint(order_bp, url_prefix='/api/order')
 app.register_blueprint(ap_bp, url_prefix='/api/ap')
+app.register_blueprint(connection_bp, url_prefix='/api/connection')
 
 CORS(app, resources={r"/*": {"origins": "*"}})
 @app.route("/")
