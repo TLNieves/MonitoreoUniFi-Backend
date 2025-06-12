@@ -43,3 +43,12 @@ def get_last_entries_for_device(mac_address):
     #Ultimas 3 entradas de un device para obtener la posicion actual del device
     entries = DeviceService.get_last_device_entries(mac_address)
     return jsonify(entries) if entries else (jsonify({'error': 'No entries found'}), 404)
+
+@device_bp.route('/with-connections', methods=['POST', 'PUT'])
+def create_device_with_connections():
+    data = request.get_json()
+    try:
+        result = DeviceService.create_device_with_connections(data)
+        return jsonify(result), 201
+    except Exception as e:
+        return jsonify({'error': str(e)}), 400

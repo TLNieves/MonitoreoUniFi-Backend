@@ -56,3 +56,10 @@ def add_items_to_order(order_id):
     if result:
         return jsonify(result), 201
     return jsonify({'error': 'Order not found or items could not be added'}), 404
+
+@order_bp.route('/<int:order_id>/positions', methods=['GET'])
+def order_positions(order_id):
+    result = OrderService.get_estimated_positions_for_order(order_id)
+    if result is None:
+        return jsonify({'error': 'Pedido no encontrado o sin datos'}), 404
+    return jsonify(result)

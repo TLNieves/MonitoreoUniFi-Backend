@@ -65,3 +65,10 @@ class AccessPointService:
             db.session.commit()
             return True
         return False
+
+    @staticmethod
+    def get_ap_position_by_mac(mac_address):
+        ap = AccessPoint.query.filter_by(mac_address=mac_address).first()
+        if ap and ap.ap_position_x is not None and ap.ap_position_y is not None:
+            return (ap.ap_position_x, ap.ap_position_y)
+        return None

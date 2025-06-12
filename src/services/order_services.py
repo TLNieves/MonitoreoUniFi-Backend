@@ -1,6 +1,9 @@
 from src.models import Order, Device, OrderItem, Item, db
 from datetime import datetime
 
+from src.services import DeviceService
+
+
 class OrderService:
     @staticmethod
     def get_all_orders():
@@ -101,7 +104,7 @@ class OrderService:
             }
         except Exception as e:
             db.session.rollback()
-            return None
+            return e
 
     @staticmethod
     def create_order(data):
@@ -145,3 +148,35 @@ class OrderService:
             db.session.commit()
             return True
         return False
+
+    @staticmethod
+    def get_estimated_positions_for_order(order_id):
+        order = Order.query.get(order_id)
+        if not order:
+            return None
+
+        # Obtener la mac_address del dispositivo principal de la orden
+        main_device = Device.query.get(order.device_id)
+        if not main_device:
+            return None
+
+        mac = main_device.mac_address
+
+        # Obtener todos los device_id con esa MAC
+        device_ids = [
+            d.id for d in Device.query
+            .filter_by(mac_address=mac)
+            .filter(Device.timestamp >= order.order_start)
+            .filter(Device.timestamp <= order.order_end)
+            .all()
+        ]
+
+        if not device_ids:
+            return []
+
+        # Llamar al servicio con todos esos device_ids
+        return DeviceService.get_estimated_positions_for_multiple_devices(
+            device_ids,
+            start=order.order_start,
+            end=order.order_end
+        )

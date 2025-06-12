@@ -3,7 +3,7 @@ from src.services import AccessPointService
 
 ap_bp  = Blueprint('access_point', __name__)
 
-@ap_bp.route('/', methods=['GET'])
+@ap_bp.route('/access_points', methods=['GET'])
 def get_access_points():
     return jsonify(AccessPointService.get_all_access_points())
 
