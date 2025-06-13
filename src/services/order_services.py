@@ -161,7 +161,6 @@ class OrderService:
             return None
 
         mac = main_device.mac_address
-
         # Obtener todos los device_id con esa MAC
         device_ids = [
             d.id for d in Device.query

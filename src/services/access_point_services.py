@@ -67,8 +67,8 @@ class AccessPointService:
         return False
 
     @staticmethod
-    def get_ap_position_by_mac(mac_address):
-        ap = AccessPoint.query.filter_by(mac_address=mac_address).first()
+    def get_ap_position_by_id(ap_id):
+        ap = AccessPoint.query.get(ap_id)
         if ap and ap.ap_position_x is not None and ap.ap_position_y is not None:
             return (ap.ap_position_x, ap.ap_position_y)
         return None

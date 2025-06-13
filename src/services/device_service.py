@@ -173,23 +173,17 @@ class DeviceService:
         for ts, conns in grouped.items():
             positions = []
             distances = []
-
             # Buscar las coordenadas reales de los APs asociados a cada conexión
             for conn in conns:
-                ap_pos = AccessPointService.get_ap_position_by_mac(conn.mac_ap)
+                ap_pos = AccessPointService.get_ap_position_by_id(conn.access_point_id)
                 if ap_pos:
                     positions.append(ap_pos)
                     distances.append(rssi_to_distance(conn.rssi))
-
             # Agregar APs fijos si hay menos de 3
             while len(positions) < 3:
                 fallback_index = len(positions)
                 positions.append(fallback_aps[fallback_index])
                 distances.append(rssi_to_distance(-100))  # simulación con RSSI débil
-
-            # Evitar casos inválidos
-            if len(positions) != 3:
-                continue
 
             pos = trilaterate(
                 positions[0], distances[0],
