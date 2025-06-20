@@ -219,7 +219,7 @@ class DeviceService:
         db.session.commit()  # necesitamos el ID para las conexiones
 
         # 3. Crear conexiones, incluso si el AP no existe (access_point_id = None)
-        for conn_data in data.get('connections', []):
+        for conn_data in data.get('connection', []):
             ap = AccessPoint.query.filter_by(mac_address=conn_data['mac_ap']).first()
 
             connection = Connection(
@@ -234,5 +234,5 @@ class DeviceService:
 
         return {
             "device_id": device.id,
-            "connections_created": len(data.get('connections', []))
+            "connection_created": len(data.get('connection', []))
         }
