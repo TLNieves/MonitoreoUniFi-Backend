@@ -44,6 +44,19 @@ def get_last_entries_for_device(mac_address):
     entries = DeviceService.get_last_device_entries(mac_address)
     return jsonify(entries) if entries else (jsonify({'error': 'No entries found'}), 404)
 
+@device_bp.route('/<int:device_id>/real_pos', methods=['GET'])
+def get_device_last_position(device_id):
+    device_ids=[]
+    device = DeviceService.get_device_by_id(device_id)
+    timestamp = device.get("timestamp") if device else None
+    device_ids.append(device_id)
+    try:
+        result = DeviceService.get_estimated_positions_for_multiple_devices(device_ids,timestamp, timestamp)
+        return jsonify(result), 201
+    except Exception as e:
+        return jsonify({'error': str(e)}), 400
+
+
 @device_bp.route('/with-connections', methods=['POST', 'PUT'])
 def create_device_with_connections():
     data = request.get_json()

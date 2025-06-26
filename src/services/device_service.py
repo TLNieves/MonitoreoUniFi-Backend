@@ -1,10 +1,13 @@
 from datetime import datetime
 from sqlalchemy import func
 
+from collections import defaultdict
 from src.models import Device, db, Connection, AccessPoint
 from src.services.connection_services import ConnectionService
 from src.services.access_point_services import AccessPointService
-from src.utils.trilaterate import rssi_to_distance, trilaterate
+from src.utils.trilaterate import rssi_to_distance, estimate_position_from_aps
+
+
 
 
 class DeviceService:
@@ -157,47 +160,36 @@ class DeviceService:
             }
             for d in entries
         ]
+
     @staticmethod
     def get_estimated_positions_for_multiple_devices(device_ids, start, end):
         grouped = ConnectionService.get_grouped_connections_for_devices(device_ids, start, end)
-
         estimated_positions = []
 
-        # Access Points fijos (ubicaciones de respaldo si faltan reales)
-        fallback_aps = [
-            (0, 0),  # esquina inferior izquierda
-            (10, 0),  # esquina inferior derecha
-            (0, 10)  # esquina superior izquierda
-        ]
-
         for ts, conns in grouped.items():
-            positions = []
-            distances = []
-            # Buscar las coordenadas reales de los APs asociados a cada conexión
+            aps_with_rssi = []
+
             for conn in conns:
                 ap_pos = AccessPointService.get_ap_position_by_id(conn.access_point_id)
                 if ap_pos:
-                    positions.append(ap_pos)
-                    distances.append(rssi_to_distance(conn.rssi))
-            # Agregar APs fijos si hay menos de 3
-            while len(positions) < 3:
-                fallback_index = len(positions)
-                positions.append(fallback_aps[fallback_index])
-                distances.append(rssi_to_distance(-100))  # simulación con RSSI débil
+                    aps_with_rssi.append({
+                        'x': ap_pos[0],
+                        'y': ap_pos[1],
+                        'rssi': conn.rssi
+                    })
 
-            pos = trilaterate(
-                positions[0], distances[0],
-                positions[1], distances[1],
-                positions[2], distances[2]
-            )
-            if pos:
+            # 👉 estimate_position_from_aps ya se encarga de filtrar, alinear y optimizar
+            estimated = estimate_position_from_aps(aps_with_rssi)
+            if estimated:
                 estimated_positions.append({
                     'timestamp': ts.isoformat(),
-                    'x': pos[0],
-                    'y': pos[1]
+                    'x': estimated['x'],
+                    'y': estimated['y']
                 })
 
         return estimated_positions
+
+
 
     @staticmethod
     def create_device_with_connections(data):
