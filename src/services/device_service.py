@@ -5,7 +5,7 @@ from collections import defaultdict
 from src.models import Device, db, Connection, AccessPoint
 from src.services.connection_services import ConnectionService
 from src.services.access_point_services import AccessPointService
-from src.utils.trilaterate import rssi_to_distance, estimate_position_from_aps
+from src.utils.trilaterate2 import estimate_position_from_aps
 
 
 
